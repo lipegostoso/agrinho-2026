@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agro Forte | Futuro Sustentável</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Arial, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #081c15;
+      color: #f1f8f3;
+    }
+
+    header {
+      min-height: 100vh;
+      background:
+        linear-gradient(120deg, rgba(8, 28, 21, 0.92), rgba(27, 67, 50, 0.65)),
+        url("https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1600&q=80");
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 25px;
+      text-align: center;
+    }
+
+    .hero {
+      max-width: 950px;
+      animation: subir 1s ease;
+    }
+
+    .hero span {
+      background: rgba(149, 213, 178, 0.15);
+      border: 1px solid rgba(149, 213, 178, 0.6);
+      padding: 8px 18px;
+      border-radius: 30px;
+      color: #b7efc5;
+      font-weight: bold;
+      font-size: 0.95rem;
+    }
+
+    .hero h1 {
+      font-size: 4rem;
+      line-height: 1.1;
+      margin: 25px 0;
+    }
+
+    .hero h1 strong {
+      color: #ffd166;
+    }
+
+    .hero p {
+      font-size: 1.25rem;
+      color: #d8f3dc;
+      margin-bottom: 35px;
+    }
+
+    .botoes {
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .botao {
+      text-decoration: none;
+      padding: 14px 25px;
+      border-radius: 40px;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .principal {
+      background: #ffd166;
+      color: #081c15;
+    }
+
+    .secundario {
+      border: 2px solid #b7efc5;
+      color: #b7efc5;
+    }
+
+    .botao:hover {
+      transform: translateY(-4px);
+    }
+
+    nav {
+      background: rgba(8, 28, 21, 0.95);
+      backdrop-filter: blur(10px);
+      padding: 15px;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    nav a {
+      color: #d8f3dc;
+      text-decoration: none;
+      margin: 0 12px;
+      font-weight: 600;
+    }
+
+    nav a:hover {
+      color: #ffd166;
+    }
+
+    section {
+      width: 90%;
+      max-width: 1150px;
+      margin: 55px auto;
+    }
+
+    .caixa {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 25px;
+      padding: 35px;
+      box-shadow: 0 12px 35px rgba(0,0,0,0.25);
+    }
+
+    h2 {
+      color: #ffd166;
+      font-size: 2.3rem;
+      margin-bottom: 18px;
+    }
+
+    p {
+      color: #d8f3dc;
+      font-size: 1.06rem;
+      margin-bottom: 13px;
+    }
+
+    .linha {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 25px;
+      align-items: center;
+    }
+
+    .imagem {
+      width: 100%;
+      height: 330px;
+      object-fit: cover;
+      border-radius: 25px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+      transition: 0.3s;
+    }
+
+    .imagem:hover {
+      transform: scale(1.02);
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 22px;
+      margin-top: 25px;
+    }
+
+    .card {
+      background: linear-gradient(160deg, rgba(45, 106, 79, 0.9), rgba(8, 28, 21, 0.95));
+      border: 1px solid rgba(183, 239, 197, 0.2);
+      border-radius: 22px;
+      overflow: hidden;
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.35);
+    }
+
+    .card img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+    }
+
+    .card div {
+      padding: 18px;
+    }
+
+    .card h3 {
+      color: #ffd166;
+      margin-bottom: 10px;
+      font-size: 1.2rem;
+    }
+
+    .tag {
+      display: inline-block;
+      background: rgba(255, 209, 102, 0.15);
+      color: #ffd166;
+      border: 1px solid rgba(255, 209, 102, 0.4);
+      padding: 7px 13px;
+      border-radius: 20px;
+      margin: 6px 5px 0 0;
+      font-size: 0.9rem;
+      font-weight: bold;
+    }
+
+    .comparacao {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 22px;
+      margin-top: 25px;
+    }
+
+    .lado {
+      border-radius: 22px;
+      padding: 25px;
+      min-height: 260px;
+    }
+
+    .problema {
+      background: rgba(188, 71, 73, 0.22);
+      border: 1px solid rgba(255, 120, 120, 0.35);
+    }
+
+    .solucao {
+      background: rgba(82, 183, 136, 0.22);
+      border: 1px solid rgba(149, 213, 178, 0.45);
+    }
+
+    .lado h3 {
+      color: #ffd166;
+      margin-bottom: 12px;
+    }
+
+    ul {
+      margin-left: 20px;
+      color: #d8f3dc;
+    }
+
+    li {
+      margin-bottom: 9px;
+    }
+
+    .codigo {
+      background: #050f0b;
+      border: 1px solid rgba(183, 239, 197, 0.25);
+      padding: 20px;
+      border-radius: 18px;
+      margin-top: 20px;
+      color: #95d5b2;
+      font-family: Consolas, monospace;
+      overflow-x: auto;
+    }
+
+    .quiz button {
+      display: block;
+      width: 100%;
+      text-align: left;
+      margin: 12px 0;
+      padding: 15px;
+      border: none;
+      border-radius: 15px;
+      background: rgba(255,255,255,0.09);
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .quiz button:hover {
+      background: rgba(255, 209, 102, 0.2);
+      transform: translateX(5px);
+    }
+
+    #resposta {
+      margin-top: 18px;
+      padding: 15px;
+      border-radius: 15px;
+      display: none;
+      background: rgba(149, 213, 178, 0.16);
+      border: 1px solid rgba(149, 213, 178, 0.4);
+      color: #b7efc5;
+      font-weight: bold;
+    }
+
+    footer {
+      text-align: center;
+      padding: 35px;
+      background: #050f0b;
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+
+    @keyframes subir {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 800px) {
+      .hero h1 {
+        font-size: 2.7rem;
+      }
+
+      .linha {
+        grid-template-columns: 1fr;
+      }
+
+      nav a {
+        display: inline-block;
+        margin: 7px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="hero">
+      <span>Projeto de Programação • Agrinho 2026</span>
+      <h1>Agro forte, <strong>futuro sustentável</strong></h1>
+      <p>
+        Um site feito para mostrar como a tecnologia pode ajudar o campo a produzir mais,
+        sem esquecer do meio ambiente e das próximas gerações.
+      </p>
+      <div class="botoes">
+        <a href="#sobre" class="botao principal">Começar</a>
+        <a href="#tecnologia" class="botao secundario">Ver tecnologia</a>
+      </div>
+    </div>
+  </header>
+
+  <nav>
+    <a href="#sobre">Tema</a>
+    <a href="#agro">Agro</a>
+    <a href="#equilibrio">Equilíbrio</a>
+    <a href="#tecnologia">Tecnologia</a>
+    <a href="#quiz">Quiz</a>
+  </nav>
+
+  <section id="sobre" class="caixa">
+    <div class="linha">
+      <div>
+        <h2>Minha ideia sobre o tema</h2>
+        <p>
+          Quando eu vejo o tema <strong>“Agro forte, futuro sustentável”</strong>, eu entendo que o campo
+          precisa continuar produzindo, porque todo mundo depende dos alimentos e dos produtos que vêm da agricultura.
+        </p>
+        <p>
+          Mas também não dá para pensar só em produção e esquecer a natureza. O solo, a água, as árvores e os animais
+          fazem parte do mesmo sistema. Se a gente destrói tudo hoje, no futuro não vai ter como produzir bem.
+        </p>
+        <span class="tag">produção</span>
+        <span class="tag">sustentabilidade</span>
+        <span class="tag">tecnologia</span>
+        <span class="tag">consciência</span>
+      </div>
+      <img class="imagem" src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&w=1200&q=80" alt="Plantação com agricultor">
+    </div>
+  </section>
+
+  <section id="agro">
+    <h2>Por que o agro é tão importante?</h2>
+    <p>
+      O agro não é só fazenda. Ele está no prato, na roupa, no mercado, no transporte e até na tecnologia.
+      Por isso, um agro forte ajuda a cidade e o campo ao mesmo tempo.
+    </p>
+
+    <div class="cards">
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?auto=format&fit=crop&w=900&q=80" alt="Campo de trigo">
+        <div>
+          <h3>Alimentos</h3>
+          <p>O campo produz comida para milhões de pessoas todos os dias.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1523741543316-beb7fc7023d8?auto=format&fit=crop&w=900&q=80" alt="Trator no campo">
+        <div>
+          <h3>Trabalho</h3>
+          <p>Gera empregos no campo, nas indústrias, nos mercados e no transporte.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1492496913980-501348b61469?auto=format&fit=crop&w=900&q=80" alt="Plantação verde">
+        <div>
+          <h3>Economia</h3>
+          <p>Ajuda o país a crescer e movimenta muitas cidades pequenas.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1581090464777-f3220bbe1b8b?auto=format&fit=crop&w=900&q=80" alt="Tecnologia">
+        <div>
+          <h3>Inovação</h3>
+          <p>Hoje o agro usa dados, sensores, drones, aplicativos e IA.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="equilibrio" class="caixa">
+    <h2>Equilíbrio entre produzir e preservar</h2>
+    <p>
+      Na minha opinião, o ponto principal do tema é equilíbrio. Não adianta plantar muito e acabar com a água,
+      nem preservar sem pensar que as pessoas precisam se alimentar. O certo é usar inteligência e responsabilidade.
+    </p>
+
+    <div class="comparacao">
+      <div class="lado problema">
+        <h3>Sem cuidado ambiental</h3>
+        <ul>
+          <li>O solo fica fraco.</li>
+          <li>A água pode ser desperdiçada.</li>
+          <li>As nascentes podem ser prejudicadas.</li>
+          <li>O produtor pode perder qualidade na produção.</li>
+          <li>O futuro fica mais difícil.</li>
+        </ul>
+      </div>
+
+      <div class="lado solucao">
+        <h3>Com sustentabilidade</h3>
+        <ul>
+          <li>Uso correto da água.</li>
+          <li>Preservação de matas e rios.</li>
+          <li>Tecnologia para evitar desperdício.</li>
+          <li>Produção mais inteligente.</li>
+          <li>Mais chances de um futuro melhor.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="tecnologia">
+    <div class="linha">
+      <img class="imagem" src="https://images.unsplash.com/photo-1586771107445-d3ca888129ff?auto=format&fit=crop&w=1200&q=80" alt="Tecnologia no campo">
+      <div>
+        <h2>Como a programação entra nisso?</h2>
+        <p>
+          Eu coloquei essa parte porque o concurso é de programação. A programação pode criar soluções simples,
+          mas muito úteis para o campo. Por exemplo, um sistema que avisa quando o solo está seco ou um aplicativo
+          para organizar gastos e colheitas.
+        </p>
+        <p>
+          Mesmo com um ano estudando programação, já dá para pensar em projetos que ajudam de verdade.
+          Não precisa começar com algo gigante. Uma ideia simples bem feita já pode resolver um problema real.
+        </p>
+      </div>
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=900&q=80" alt="Sensor e tecnologia">
+        <div>
+          <h3>Sensor de umidade</h3>
+          <p>Ajuda a saber quando irrigar, gastando menos água.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1508614999368-9260051292e5?auto=format&fit=crop&w=900&q=80" alt="Drone">
+        <div>
+          <h3>Drone no campo</h3>
+          <p>Observa plantações grandes e encontra problemas mais rápido.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=80" alt="Código no computador">
+        <div>
+          <h3>Sistema web</h3>
+          <p>Organiza informações do produtor em uma tela simples.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="codigo">
+      // Ideia simples de lógica para o campo<br>
+      let umidadeDoSolo = 28;<br><br>
+      if (umidadeDoSolo &lt; 30) {<br>
+      &nbsp;&nbsp;console.log("Precisa irrigar a plantação");<br>
+      } else {<br>
+      &nbsp;&nbsp;console.log("Solo está em bom estado");<br>
+      }
+    </div>
+  </section>
+
+  <section id="quiz" class="caixa">
+    <h2>Quiz rápido</h2>
+    <p>Qual dessas atitudes combina mais com um agro forte e sustentável?</p>
+
+    <div class="quiz">
+      <button onclick="responder(false)">Desmatar mais para aumentar a produção rapidamente</button>
+      <button onclick="responder(false)">Usar água sem controle porque parece infinita</button>
+      <button onclick="responder(true)">Usar tecnologia para produzir melhor e preservar recursos</button>
+    </div>
+
+    <p id="resposta"></p>
+  </section>
+
+  <section class="caixa">
+    <h2>Conclusão do projeto</h2>
+    <p>
+      Esse site mostra que o agro pode ser forte sem destruir o meio ambiente. Para isso, é preciso usar tecnologia,
+      planejamento e consciência. A programação pode ajudar criando ferramentas que economizam água, organizam dados
+      e melhoram a produção.
+    </p>
+    <p>
+      Como estudante, eu vejo que programar não é só fazer tela bonita. Também é pensar em soluções para problemas reais.
+      E o futuro sustentável depende muito das escolhas que a gente faz agora.
+    </p>
+  </section>
+
+  <footer>
+    <p>Feito para o Concurso de Programação • Agro forte, futuro sustentável 🌱</p>
+    <p>Projeto criado com HTML, CSS </p>(Progrmador Felipe Buzolla)<p>
+    
+    </p>
+  </footer>
+
+  <script>
+    function responder(correta) {
+      const resposta = document.getElementById("resposta");
+      resposta.style.display = "block";
+
+      if (correta) {
+        resposta.innerHTML = "Boa! Essa é a melhor escolha, porque junta produção, tecnologia e cuidado ambiental.";
+      } else {
+        resposta.innerHTML = "Não é a melhor opção. Um agro sustentável precisa produzir sem destruir os recursos naturais.";
+      }
+    }
+  </script>
+
+</body>
+</html>
